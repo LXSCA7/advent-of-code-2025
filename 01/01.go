@@ -8,7 +8,7 @@ import (
 )
 
 func readFile() []string {
-	file, err := os.ReadFile("01.txt")
+	file, err := os.ReadFile("01-part2.txt")
 	if err != nil {
 		panic(err)
 	}
@@ -17,23 +17,16 @@ func readFile() []string {
 	return strings.Split(res, "\n")
 }
 
-func mostFrequent(slice []int) (int, int) {
-	counts := make(map[int]int)
+func countZeros(slice []int) (password1 int, password2 int) {
+	qtd := 0
+
 	for _, num := range slice {
-		counts[num]++
-	}
-
-	mostFrequent := 0
-	maxCount := 0
-
-	for num, count := range counts {
-		if count > maxCount {
-			mostFrequent = num
-			maxCount = count
+		if num == 0 {
+			qtd++
 		}
 	}
 
-	return mostFrequent, maxCount
+	return qtd, 0
 }
 
 func main() {
@@ -54,7 +47,7 @@ func main() {
 		allPositions = append(allPositions, pos)
 	}
 
-	mf, c := mostFrequent(allPositions)
-	fmt.Printf("most frequent: %d (%d times)\n", mf, c)
-	fmt.Printf("password: %d\n", c)
+	p1, p2 := countZeros(allPositions)
+	fmt.Printf("password (part 1): %d\n", p1)
+	fmt.Printf("password (part 2): %d(to-do)\n", p2)
 }
